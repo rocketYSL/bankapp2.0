@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+</head>
+<body>
+    <h1>Регистрация</h1>
+    <form method="POST" action="/user">
+        <label>Логин: <input type="text" name="username"></label><br><br>
+        <label>Пароль: <input type="password" name="password"></label><br><br>
+        <button type="submit">Зарегистрироваться</button>
+        <a href="/main">Назад</a>
+    </form>
+</body>
+<div id="notice" style="display:none; background:#d4edda; color:#155724; border:1px solid #c3e6cb; padding:12px; margin-bottom:16px; border-radius:6px;">
+        Регистрация прошла успешно!
+    </div>
+    <script>
+        if (new URLSearchParams(location.search).get('registered') === '1') {
+            var notice = document.getElementById('notice');
+            notice.style.display = 'block';
+            setTimeout(function () { notice.style.display = 'none'; }, 5000);
+        }
+    </script>
+</html>
